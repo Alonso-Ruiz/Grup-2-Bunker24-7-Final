@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Bunker 24/7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="flex h-screen bg-[#f9fffc]">
+    <!-- Incluir barra lateral -->
+    <div th:replace="sidebar :: sidebar"></div>
+
+    <!-- Contenido principal -->
+    <div class="flex-1 p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-[#012489]">Gestión de Inventario</h1>
+            <button id="addInventoryButton" class="bg-[#ff7800] text-white px-4 py-2 rounded hover:bg-[#e66a00] flex items-center">
+                <i class="fa fa-plus mr-2"></i> Nuevo Inventario
+            </button>
+        </div>
+
+        <!-- Modal para agregar nuevo inventario -->
+        <div id="addInventoryModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+            <div class="bg-white p-6 rounded-lg shadow w-96">
+                <h2 class="text-2xl font-semibold text-[#0349e7] mb-4">Agregar Nuevo Producto</h2>
+                <form>
+                    <div class="mb-4">
+                        <label for="productName" class="block text-[#012489] font-semibold mb-2">Nombre del Producto</label>
+                        <input type="text" id="productName" name="productName" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-[#ff7800]" placeholder="Ejemplo: Producto X">
+                    </div>
+                    <div class="mb-4">
+                        <label for="category" class="block text-[#012489] font-semibold mb-2">Categoría</label>
+                        <input type="text" id="category" name="category" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-[#ff7800]" placeholder="Ejemplo: Categoría Y">
+                    </div>
+                    <div class="mb-4">
+                        <label for="quantity" class="block text-[#012489] font-semibold mb-2">Cantidad</label>
+                        <input type="number" id="quantity" name="quantity" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-[#ff7800]" placeholder="Ejemplo: 100">
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" id="closeModalButton" class="bg-gray-300 text-[#012489] px-4 py-2 rounded hover:bg-gray-400 mr-2">Cancelar</button>
+                        <button type="submit" class="bg-[#ff7800] text-white px-6 py-2 rounded hover:bg-[#e66a00]">Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tabla de inventario existente -->
+        <div>
+            <h2 class="text-2xl font-semibold text-[#0349e7] mb-4">Inventario Actual</h2>
+            <table class="w-full border-collapse border border-gray-300">
+                <thead>
+                    <tr class="bg-[#0349e7] text-white">
+                        <th class="border border-gray-300 px-4 py-2">ID</th>
+                        <th class="border border-gray-300 px-4 py-2">Producto</th>
+                        <th class="border border-gray-300 px-4 py-2">Categoría</th>
+                        <th class="border border-gray-300 px-4 py-2">Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="border border-gray-300 px-4 py-2">1</td>
+                        <td class="border border-gray-300 px-4 py-2">Producto A</td>
+                        <td class="border border-gray-300 px-4 py-2">Categoría 1</td>
+                        <td class="border border-gray-300 px-4 py-2">50</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 px-4 py-2">2</td>
+                        <td class="border border-gray-300 px-4 py-2">Producto B</td>
+                        <td class="border border-gray-300 px-4 py-2">Categoría 2</td>
+                        <td class="border border-gray-300 px-4 py-2">30</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 px-4 py-2">3</td>
+                        <td class="border border-gray-300 px-4 py-2">Producto C</td>
+                        <td class="border border-gray-300 px-4 py-2">Categoría 1</td>
+                        <td class="border border-gray-300 px-4 py-2">20</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const addInventoryButton = document.getElementById('addInventoryButton');
+        const addInventoryModal = document.getElementById('addInventoryModal');
+        const closeModalButton = document.getElementById('closeModalButton');
+
+        addInventoryButton.addEventListener('click', () => {
+            addInventoryModal.classList.remove('hidden');
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            addInventoryModal.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
