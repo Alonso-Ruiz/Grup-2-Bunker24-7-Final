@@ -22,4 +22,19 @@ Ejecuta el siguiente comando para descargar las dependencias y compilar el proye
 ```bash
 ./mvnw clean install
 ````
-##hola
+---
+
+### 3. Ejecución del proyecto
+
+Para iniciar la aplicación, utiliza el siguiente comando:
+
+```bash
+./mvnw spring-boot:run
+````
+---
+
+### 4. Acceso a la aplicación
+
+Una vez que el servidor esté en ejecución, abre tu navegador y accede a la siguiente URL:
+
+🔗 http://localhost:8080/login
